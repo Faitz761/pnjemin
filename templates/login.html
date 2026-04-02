@@ -27,10 +27,24 @@
                     <label><i class="fas fa-envelope"></i> Email</label>
                     <input type="email" name="email" class="form-control" placeholder="email@kamu.com" required>
                 </div>
-                <div class="form-group">
-                    <label><i class="fas fa-lock"></i> Password</label>
-                    <input type="password" name="password" class="form-control" placeholder="Password kamu" required>
-                </div>
+                <div class="form-group password-field" style="position:relative">
+    <label><i class="fas fa-lock"></i> Password</label>
+    <input type="password" name="password" id="loginPass" class="form-control" placeholder="Password kamu" required>
+    <i class="fas fa-eye" id="toggleLogin" style="position:absolute; right:12px; top:38px; cursor:pointer; color:#777" onclick="togglePass('loginPass', this)"></i>
+</div>
+
+<script>
+function togglePass(id, el) {
+    const input = document.getElementById(id);
+    if (input.type === "password") {
+        input.type = "text";
+        el.classList.replace("fa-eye", "fa-eye-slash");
+    } else {
+        input.type = "password";
+        el.classList.replace("fa-eye-slash", "fa-eye");
+    }
+}
+</script>
                 <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:.75rem">
                     <i class="fas fa-sign-in-alt"></i> Masuk
                 </button>
